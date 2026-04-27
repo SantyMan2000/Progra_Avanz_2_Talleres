@@ -17,11 +17,17 @@ public class Main {
         @Inject
         private EstadisticasVentasGlobales estadisticasVentasGlobales;
         
-        
+         @Inject
+        private ProcesadorVentaService1 procesadorVentaService1;
+
+        @Inject
+        private ProcesadorVentaLinea procesadorVentaLinea;
       
  
         @Override
         public int run(String... arg) {
+
+             System.out.println("---Procesador Venta Service---");
             Venta v1 = new Venta("Marco Saltos", 70);
 
             this.procesadorVentaService.procesar(v1);
@@ -33,6 +39,20 @@ public class Main {
             Venta v3 = new Venta("Pablo Castillo", 20);
 
             this.procesadorVentaService.procesar(v3);
+
+             System.out.println("---Procesador Venta Service 1---");
+            Venta v4 = new Venta("Deivis Pilataxi", 20);
+
+              this.procesadorVentaService1.procesar(v4);
+            Venta v5 = new Venta("Juan Gomez", 20);
+            this.procesadorVentaService1.procesar(v5);
+
+            System.out.println("---Procesador Venta Linea---");
+            Venta v6 = new Venta("Ana Lopez", 20);
+            this.procesadorVentaLinea.procesar(v6);
+            Venta v7 = new Venta("Carlos Ramirez", 20);
+            this.procesadorVentaLinea.procesar(v7);
+
 
 
             this.estadisticasVentasGlobales.mostrarEstadisticasGlobales();

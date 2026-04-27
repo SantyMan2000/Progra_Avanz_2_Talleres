@@ -8,6 +8,7 @@ import jakarta.inject.Inject;
 public class ProcesadorVentaService {
 
     @Inject
+    
     private EstadisticasVentasGlobales estadisticasVentasGlobales;
     @Inject
     private TrakingVenta trakingVenta;
