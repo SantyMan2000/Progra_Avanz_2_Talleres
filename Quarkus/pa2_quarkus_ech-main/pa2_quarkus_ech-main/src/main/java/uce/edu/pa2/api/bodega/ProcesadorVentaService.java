@@ -14,6 +14,7 @@ public class ProcesadorVentaService {
     private TrakingVenta trakingVenta;
 
     public void procesar(Venta venta){
+        
 
         this.trakingVenta.iniciar();
         //inicia la venta
