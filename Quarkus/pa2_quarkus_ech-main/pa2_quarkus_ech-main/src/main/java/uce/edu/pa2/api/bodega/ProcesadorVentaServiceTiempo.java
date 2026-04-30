@@ -10,7 +10,7 @@ public class ProcesadorVentaServiceTiempo {
     @Inject
     
     private EstadisticasVentasGlobales estadisticasVentasGlobales;
-    
+    @Log
     @MedirTiempo
     public void procesar(Venta venta){
                 //inicia la venta
@@ -30,10 +30,13 @@ public class ProcesadorVentaServiceTiempo {
 
         //registrar estadisticas
         this.estadisticasVentasGlobales.registrarVenta(venta.getTotal());
-        System.out.println("");
+        System.out.println("final del pedido");
+        this.reProcesar(venta); // no se ejecuta el interceptor del metodo porque es una llamda interna
     }
     @MedirTiempo
+    
     public void reProcesar(Venta venta){
+        //System.out.println("Entro al metodo con los siguientes valores:" + venta.getCliente());
                 //inicia la venta
         System.out.println("REProcesando pedido");
         //consultando el stock de cada item

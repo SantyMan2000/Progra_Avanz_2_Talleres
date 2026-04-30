@@ -25,8 +25,8 @@ public class Main {
 
                 Venta v1 = new Venta("Marco Saltos", 70);
                this.procesadorVentaServiceTiempo.procesar(v1); 
-               this.procesadorVentaServiceTiempo.reProcesar(v1);
-                this.inventarioService.procesar(v1);
+               //this.procesadorVentaServiceTiempo.reProcesar(v1);
+               
 
  
             return 0;
