@@ -8,20 +8,37 @@ public class ProcesadorCompraService {
 
     @Inject
     private Instance<Descuento> descuentos;
+
+       @Inject
+    private  Instance<Impuesto> impuestos;
+ 
    public void procesar(Compra compra){
 
         double total = compra.getSubTotal();
 
+        //para descuentos
         for(Descuento des : descuentos) {
-
             total =  des.aplicar(compra.getSubTotal());
-            compra.setTotal(total);
+            System.out.println("Total con DESCUENTO: " + total);
+
 
             }
+            System.out.println("IMPUESTOS");
+
+             for(Impuesto imp : impuestos) {
+
+            double antes = total;
+            total = imp.aplicar(total);
+             
+
+        }
+            compra.setTotal(total);
 
 
 
-        System.out.println("Su valor a pagar es:" + compra.getTotal());
+       
+        System.out.println("Su valor a pagar con impuestos es:" + compra.getTotal());
+
 
 
 
